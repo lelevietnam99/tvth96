@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Hành Phân Tích Cấu Trúc Đoạn Văn</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #2e7d32; /* Màu xanh lá cây - Chủ đề thiên nhiên */
+            --secondary-color: #4caf50;
+            --accent-color: #f57f17; 
+            --bg-color: #f1f8e9; /* Nền xanh nhạt */
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 18px;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .intro-box {
+            background-color: #fff9c4;
+            border-left: 6px solid var(--accent-color);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 1em;
+        }
+
+        .intro-box strong {
+            color: #d32f2f;
+        }
+
+        /* Khung bài tập */
+        .exercise-box {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .ex-title {
+            font-family: 'Lora', serif;
+            color: var(--primary-color);
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #c8e6c9;
+            padding-bottom: 10px;
+        }
+
+        .paragraph-content {
+            font-style: italic;
+            color: #424242;
+            background-color: #f9fbe7;
+            padding: 15px 20px;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary-color);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .question {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        /* Nút ẩn/hiện đáp án */
+        .solution-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .solution-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .solution-btn:after {
+            content: '\25BC'; /* Mũi tên xuống */
+            font-size: 0.9em;
+        }
+
+        .solution-btn.active:after {
+            content: '\25B2'; /* Mũi tên lên */
+        }
+
+        /* Khung đáp án */
+        .solution-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #e8f5e9;
+            border-radius: 0 0 5px 5px;
+            margin-top: 2px;
+        }
+
+        .solution-content {
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .solution-content p {
+            margin-top: 0;
+            text-align: justify;
+        }
+
+        .highlight-topic {
+            background-color: #ffecb3;
+            font-weight: bold;
+            padding: 0 5px;
+            border-radius: 3px;
+        }
+        
+        .keyword {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Bài Tập Thực Hành Đoạn Văn</h1>
+    <div class="subtitle">Chủ đề: Vẻ đẹp và vai trò của Thiên nhiên</div>
+
+    <div class="intro-box">
+        <p>📝 <strong>Hướng dẫn học tập:</strong> Căn cứ vào Đề cương của Cô giáo (Mục 4.1), bộ bài tập này được thiết kế giúp bạn rèn luyện kỹ năng <strong>nhận diện và phân tích cấu trúc đoạn văn</strong> (Diễn dịch, Quy nạp, Tổng-phân-hợp, Song hành, Móc xích). Hãy đọc kỹ từng đoạn văn, tự đưa ra câu trả lời trong đầu trước khi bấm nút xem lời giải chi tiết nhé!</p>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 1: Phân tích cấu trúc đoạn văn</div>
+        <div class="paragraph-content">
+            "Rừng nguyên sinh đóng vai trò vô cùng quan trọng đối với sự sống trên Trái Đất. Trước hết, rừng là 'lá phổi xanh' khổng lồ, hằng ngày hấp thụ khí cacbonic và cung cấp nguồn oxy dồi dào cho vạn vật. Bên cạnh đó, hệ thống rễ cây chằng chịt giúp giữ đất, giữ mạch nước ngầm, ngăn chặn hiệu quả các thảm họa thiên nhiên tàn khốc như lũ quét, sạt lở đất. Hơn thế nữa, rừng còn là ngôi nhà chung bảo tồn sự đa dạng sinh học, nơi sinh sống và trú ngụ của hàng triệu loài động, thực vật quý hiếm."
+        </div>
+        <div class="question">❓ Yêu cầu: Nhận diện cấu trúc của đoạn văn trên và chỉ ra vị trí của câu chủ đề.</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đoạn văn được viết theo cấu trúc <strong>Diễn dịch</strong>.</p>
+                <p><span class="keyword">2. Phân tích:</span></p>
+                <ul>
+                    <li><strong>Câu chủ đề</strong> nằm ở ngay đầu đoạn: <span class="highlight-topic">"Rừng nguyên sinh đóng vai trò vô cùng quan trọng đối với sự sống trên Trái Đất."</span> Câu này mang ý nghĩa khái quát, thâu tóm toàn bộ nội dung của đoạn.</li>
+                    <li>Các câu tiếp theo đóng vai trò là <strong>câu triển khai</strong>, sử dụng các phép liệt kê và từ ngữ liên kết (Trước hết, Bên cạnh đó, Hơn thế nữa) để làm rõ vai trò quan trọng của rừng: cung cấp oxy, chống thiên tai, bảo tồn sinh học.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 2: Phân tích cấu trúc đoạn văn</div>
+        <div class="paragraph-content">
+            "Những dòng sông hiền hòa mang theo phù sa bồi đắp cho ruộng đồng, cung cấp nguồn nước ngọt mát lành tưới tiêu cho muôn loài cây cỏ. Những cánh rừng phòng hộ ven biển ngày đêm sừng sững chắn sóng, chắn cát, bảo vệ xóm làng bình yên trước những cơn bão dữ. Thậm chí, những rạn san hô tĩnh lặng dưới đáy đại dương sâu thẳm cũng thầm lặng làm nơi đẻ trứng và trú ngụ cho hàng ngàn loài tôm cá sinh sôi. Có thể khẳng định rằng, thiên nhiên luôn chở che, nuôi dưỡng và ban tặng cho con người những giá trị sinh tồn vô giá."
+        </div>
+        <div class="question">❓ Yêu cầu: Đoạn văn trên được viết theo cấu trúc nào? Giải thích vì sao.</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đoạn văn được viết theo cấu trúc <strong>Quy nạp</strong>.</p>
+                <p><span class="keyword">2. Phân tích:</span></p>
+                <ul>
+                    <li>Người viết không đưa ra nhận định chung ngay từ đầu, mà đi từ các <strong>chi tiết cụ thể, các dẫn chứng thực tế</strong>: lợi ích của dòng sông, vai trò của rừng phòng hộ, giá trị của rạn san hô.</li>
+                    <li>Sau khi liệt kê các dẫn chứng, tác giả mới rút ra kết luận khái quát ở câu cuối cùng. <strong>Câu chủ đề nằm ở cuối đoạn:</strong> <span class="highlight-topic">"Có thể khẳng định rằng, thiên nhiên luôn chở che, nuôi dưỡng và ban tặng cho con người những giá trị sinh tồn vô giá."</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 3: Phân tích cấu trúc đoạn văn</div>
+        <div class="paragraph-content">
+            "Biển cả mang một vẻ đẹp vô cùng kỳ vĩ và biến ảo khôn lường theo thời gian. Buổi sáng, mặt biển êm ả, trong xanh như một tấm gương khổng lồ phản chiếu ánh bình minh rực rỡ, lung linh huyền ảo. Đến trưa, dưới ánh nắng chói chang, từng đợt sóng mạnh mẽ tung bọt trắng xóa vỗ dồn dập vào bờ đá, tạo nên một bản hòa ca vĩ đại của đại dương. Khi hoàng hôn dần buông, biển lại khoác lên mình tấm áo màu tím sẫm, tĩnh lặng, trầm mặc và đầy bí ẩn. Quả thực, dù ở bất kỳ thời khắc nào trong ngày, đại dương bao la cũng mang một sức hút diệu kỳ khiến con người ta phải say đắm."
+        </div>
+        <div class="question">❓ Yêu cầu: Xác định cấu trúc đoạn văn và chỉ rõ các phần: Tổng - Phân - Hợp.</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đoạn văn được viết theo cấu trúc <strong>Tổng - Phân - Hợp</strong>.</p>
+                <p><span class="keyword">2. Phân tích các phần:</span></p>
+                <ul>
+                    <li><strong>Câu Mở đoạn (Tổng):</strong> <span class="highlight-topic">"Biển cả mang một vẻ đẹp vô cùng kỳ vĩ và biến ảo khôn lường theo thời gian."</span> -> Nêu nhận định khái quát về vẻ đẹp của biển.</li>
+                    <li><strong>Các câu Thân đoạn (Phân):</strong> Tách nhỏ ý khái quát để miêu tả chi tiết sự biến ảo của biển theo trình tự thời gian: Buổi sáng (êm ả) -> Buổi trưa (mạnh mẽ) -> Hoàng hôn (tĩnh lặng, bí ẩn).</li>
+                    <li><strong>Câu Kết đoạn (Hợp):</strong> <span class="highlight-topic">"Quả thực, dù ở bất kỳ thời khắc nào trong ngày, đại dương bao la cũng mang một sức hút diệu kỳ khiến con người ta phải say đắm."</span> -> Tổng hợp lại vấn đề, khẳng định lại sức hút của biển, đồng thời nâng cao cảm xúc của người viết (say đắm).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 4: Nhận diện đoạn văn Song hành</div>
+        <div class="paragraph-content">
+            "Mùa xuân đến, muôn loài hoa đua nhau nở rộ, rực rỡ khoe sắc áo mới dưới ánh nắng mai ấm áp. Những chồi non mơn mởn cựa mình nhú lên từ những cành cây khẳng khiu, xua tan đi cái vẻ xám xịt, giá lạnh của mùa đông. Từng đàn én mải miết chao lượn trên bầu trời cao xanh thẳm, cất tiếng hót líu lo báo hiệu một năm mới tràn đầy sinh khí. Dưới cánh đồng, những dải lúa thì con gái trổ bông thoang thoảng hương thơm dịu nhẹ, hứa hẹn một vụ mùa no ấm, bội thu."
+        </div>
+        <div class="question">❓ Yêu cầu: Đoạn văn trên có câu chủ đề không? Cấu trúc của đoạn văn này gọi là gì?</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Trả lời:</span> Đoạn văn trên <strong>không có câu chủ đề</strong>. Cấu trúc của đoạn văn là <strong>Song hành</strong>.</p>
+                <p><span class="keyword">2. Phân tích:</span></p>
+                <ul>
+                    <li>Đoạn văn không có một câu nào mang ý nghĩa khái quát bao trùm toàn bộ các câu còn lại.</li>
+                    <li>Các câu trong đoạn có quan hệ bình đẳng, ngang hàng với nhau. Mỗi câu miêu tả một hình ảnh đẹp, một nét đặc trưng riêng biệt của mùa xuân (Câu 1: Hoa nở; Câu 2: Chồi non; Câu 3: Đàn én; Câu 4: Cánh đồng lúa). Tất cả các câu này cùng song song hội tụ lại để làm nổi bật một chủ đề ngầm: <em>Bức tranh thiên nhiên mùa xuân tràn đầy sức sống</em>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <div class="ex-title">Bài tập 5: Nhận diện phép liên kết và đoạn văn Móc xích</div>
+        <div class="paragraph-content">
+            "Bảo vệ môi trường tự nhiên là trách nhiệm sống còn của mỗi cá nhân trong xã hội hiện đại. <u>Trách nhiệm ấy</u> không nằm ở những lời hô hào sáo rỗng mà phải được thể hiện bằng <u>những hành động thiết thực</u> mỗi ngày. <u>Những hành động thiết thực</u> này có thể chỉ đơn giản là việc phân loại rác thải tại nguồn, từ chối sử dụng túi nilon hay tự tay <u>trồng thêm một cây xanh</u>. <u>Cây xanh</u> được trồng xuống không chỉ làm đẹp cảnh quan khu phố mà còn trực tiếp góp phần thanh lọc bầu không khí đang ngày càng ô nhiễm."
+        </div>
+        <div class="question">❓ Yêu cầu: Phân tích sự liên kết ý tưởng giữa các câu và gọi tên cấu trúc đoạn văn.</div>
+        
+        <button class="solution-btn">Xem lời giải chi tiết</button>
+        <div class="solution-panel">
+            <div class="solution-content">
+                <p><span class="keyword">1. Nhận diện cấu trúc:</span> Đây là đoạn văn có cấu trúc <strong>Móc xích</strong>.</p>
+                <p><span class="keyword">2. Phân tích sự liên kết:</span> Đặc trưng của cấu trúc móc xích là ý (hoặc từ ngữ) cuối của câu trước sẽ được lặp lại và làm đề tài phát triển cho câu ngay sau nó, tạo thành một chuỗi vòng tròn liên kết chặt chẽ:</p>
+                <ul>
+                    <li>Câu 1 kết thúc bằng từ khóa <em>"trách nhiệm..."</em> -> Câu 2 bắt đầu nối vào bằng cụm <em>"Trách nhiệm ấy..."</em></li>
+                    <li>Câu 2 kết thúc bằng cụm <em>"...những hành động thiết thực..."</em> -> Câu 3 nối vào bằng cụm <em>"Những hành động thiết thực này..."</em></li>
+                    <li>Câu 3 kết thúc bằng cụm <em>"...trồng thêm một cây xanh."</em> -> Câu 4 nối tiếp luôn ý <em>"Cây xanh được trồng xuống..."</em></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise-box" style="border-top-color: #d32f2f;">
+        <div class="ex-title" style="color: #d32f2f; border-bottom-color: #ffcdd2;">Bài tập Vận dụng (Tự luận)</div>
+        <div class="question" style="color: #333;">
+            📝 <strong>Đề bài:</strong> Dựa vào phần "Vận dụng, thực hành" của Cô giáo, bạn hãy viết một đoạn văn nghị luận (khoảng 5-7 câu) theo cấu trúc <strong>Tổng - Phân - Hợp</strong> về chủ đề: <em>Hậu quả của việc tàn phá rừng</em>.
+        </div>
+        <p style="font-size: 0.9em; color: #666;">(Hãy lấy giấy bút tự viết trước khi xem gợi ý của mình nhé!)</p>
+        
+        <button class="solution-btn" style="background-color: #e53935;">Xem đoạn văn mẫu gợi ý</button>
+        <div class="solution-panel">
+            <div class="solution-content" style="border-left-color: #e53935; background-color: #ffebee;">
+                <p><strong>[Câu Tổng]:</strong> Nạn chặt phá rừng bừa bãi đang để lại những hệ lụy vô cùng tàn khốc đối với đời sống con người và môi trường sinh thái. <strong>[Câu Phân 1]:</strong> Trước tiên, khi những cánh rừng phòng hộ trên thượng nguồn biến mất, đất đai không còn rễ cây bám giữ sẽ nhanh chóng bị xói mòn, gây ra các thảm họa sạt lở đất và lũ quét kinh hoàng mỗi mùa mưa bão. <strong>[Câu Phân 2]:</strong> Thêm vào đó, việc thảm thực vật bị suy giảm nghiêm trọng làm mất đi khả năng hấp thụ khí CO2, trực tiếp thúc đẩy hiện tượng biến đổi khí hậu và hiện tượng nóng lên toàn cầu. <strong>[Câu Phân 3]:</strong> Không dừng lại ở đó, hàng ngàn loài động vật hoang dã đang bị đẩy đến bờ vực tuyệt chủng vì mất đi môi trường sống và nguồn thức ăn tự nhiên. <strong>[Câu Hợp]:</strong> Tóm lại, tàn phá rừng chính là hành vi tự hủy hoại tương lai của nhân loại, đòi hỏi chúng ta phải hành động ngay lập tức để bảo vệ và khôi phục màu xanh cho Trái Đất.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Script để xử lý hiệu ứng ẩn/hiện lời giải
+        var acc = document.getElementsByClassName("solution-btn");
+        var i;
+
+        for (i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                } 
+            });
+        }
+    </script>
+</body>
+</html>
